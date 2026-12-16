@@ -1,34 +1,228 @@
 <!doctype html>
-<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><title>研修動画エディター | Web 0.3</title>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="color-scheme" content="light"><title>研修動画エディター | Web 0.4</title>
 <style>
 :root{--bg:#f3f5f8;--panel:#fff;--ink:#172738;--muted:#657689;--line:#dce4eb;--accent:#216a78;--accent-dark:#174e5a;--good:#247052;--danger:#9a4733;--navy:#142a38}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 -apple-system,BlinkMacSystemFont,"Hiragino Sans",system-ui,sans-serif}header{background:var(--navy);color:white;border-bottom:4px solid #5da5a7}header .inside,main{max-width:1180px;margin:auto;padding:20px 24px}header .inside{display:flex;align-items:center;justify-content:space-between;gap:15px}h1{font-size:25px;letter-spacing:.025em;margin:0}header p{font-size:12px;margin:2px 0;color:#bacfd6}header .secure{color:#b5e4d9;font-size:12px;text-align:right}main{padding-top:14px}section{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px;margin:0 0 14px;box-shadow:0 2px 4px #17273806}h2{margin:0 0 13px;font-size:19px}h3{margin:0;font-size:15px}p{margin:7px 0}small,.muted{color:var(--muted);font-size:13px}label{display:block;margin:8px 0}input,button,select{font:inherit;min-height:44px;max-width:100%}input[type=number],select{border:1px solid #c5d2dc;background:#fff;border-radius:7px;padding:8px;color:var(--ink)}input[type=file]{font-size:12px;width:100%;min-height:40px}input[type=checkbox]{min-height:0;width:19px;height:19px;accent-color:var(--accent);vertical-align:middle}button{border:0;border-radius:8px;padding:10px 16px;cursor:pointer;background:var(--accent);color:white;font-weight:600}button:hover{background:var(--accent-dark)}button.secondary{background:#eef4f6;color:var(--accent-dark);border:1px solid #d5e2e7}button:disabled{opacity:.43;cursor:default}button.danger{background:#f9eee9;color:var(--danger)}.buttonrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}.camgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.cam{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#f9fbfc}.camhead{padding:12px;display:flex;justify-content:space-between;gap:6px;align-items:center}.camhead span{font-size:11px;color:var(--muted)}.cam video{width:100%;aspect-ratio:16/9;background:#14222a;display:block;object-fit:contain}.cam .inputs{padding:10px 12px}.cam input[type=number]{width:100px}.caminfo{min-height:20px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.settings{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.settings input[type=number],.settings select{width:100%}.syncgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.state{border-radius:8px;background:#edf4f6;color:#254d57;padding:12px 14px;margin-top:10px;white-space:pre-line;font-size:14px}.state.error{background:#fff1ec;color:var(--danger)}progress{width:100%;height:9px;margin-top:8px;accent-color:var(--accent)}.caps{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}.cap{font-size:12px;padding:4px 9px;background:#e6eeec;border-radius:4px;color:#205b49}.cap.no{background:#f8eae6;color:#9a4733}.bars{display:flex;height:15px;border-radius:5px;overflow:hidden;margin:12px 0 8px}.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--muted)}.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:4px}.scroll{overflow:auto;max-height:360px;border:1px solid var(--line);border-radius:8px;margin-top:13px}table{width:100%;border-collapse:collapse;min-width:640px}td,th{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}th{position:sticky;top:0;background:#f2f6f8;z-index:1}td select{font-size:13px}canvas{width:100%;aspect-ratio:16/9;background:#0d1920;display:block;border-radius:8px}.outputgrid{display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start}.downloads a{display:inline-block;color:var(--accent-dark);margin:6px 0;padding:9px;text-decoration:underline;overflow-wrap:anywhere}.downloads div{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:6px}.downloads button{font-size:12px;padding:4px 9px;min-height:34px}.sync-result{font-size:13px;color:#405562;white-space:pre-line}.num{font-variant-numeric:tabular-nums}.note{background:#f5f8fa;border-radius:8px;padding:10px 12px}.foot{font-size:12px;color:var(--muted);padding:4px 0 20px}.hidden{display:none!important}
 @media(max-width:740px){header .inside,main{padding:14px}h1{font-size:20px}section{padding:14px}.camgrid{grid-template-columns:1fr}.cam{display:grid;grid-template-columns:1fr 1fr}.camhead{grid-column:1/-1}.cam video{height:100%;aspect-ratio:16/9}.settings,.syncgrid,.outputgrid{grid-template-columns:1fr}.cam .inputs{padding:8px}header .secure{max-width:105px}}
+.asrhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}.asrhead h2{margin:0}.covergrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:10px 0}.covergrid p{margin:3px 0}.transcripts{max-height:320px}.transcripts textarea{font:inherit;padding:6px;border:1px solid #c5d2dc;border-radius:5px;width:100%;min-width:200px;resize:vertical;color:var(--ink)}.transcripts td:nth-child(1),.transcripts td:nth-child(2){white-space:nowrap}.transcripts td:last-child{width:65%}@media(max-width:740px){.covergrid{grid-template-columns:1fr}.asrhead{align-items:center}}
 </style></head><body>
-<header><div class="inside"><div><h1>研修動画エディター</h1><p>Web 0.3 · iPad / Safari</p></div><div class="secure">● 端末内処理<br>動画の外部送信なし</div></div></header>
+<header><div class="inside"><div><h1>研修動画エディター</h1><p>Web 0.4 · iPad / Safari</p></div><div class="secure">● 端末内処理<br>動画の外部送信なし</div></div></header>
 <main>
 <section><h2>素材動画</h2><div id="caps" class="caps"></div><div class="camgrid" id="cams"></div><p class="muted">ファイルから3本の動画を選びます。カメラ1を共通時刻の基準とします。</p></section>
 <section><h2>カメラ同期</h2><div class="syncgrid"><div><label>解析範囲（各動画の冒頭）<select id="syncSeconds"><option value="30">30秒 · 短いテスト</option><option value="60" selected>60秒 · 標準</option><option value="120">120秒 · 長い開始差</option></select></label><div class="buttonrow"><button id="sync">音声で自動同期</button><button id="cancelSync" class="danger" disabled>中止</button></div></div><div class="note"><b>同期のしくみ</b><p class="muted">共通の音声の音量変化を比較します。3本を順番に実時間で解析するため、標準で約3分かかります。解析中は画面を開いたままにしてください。</p></div></div><progress id="syncProgress" max="1" value="0"></progress><div id="syncState" class="state" role="status">動画の読み込み待ち</div><p class="muted">補正秒は共通時刻0に対応する各動画の再生位置です。例えば、カメラ2が5秒遅く録画開始した場合は −5秒です。カメラ1は0秒に固定。低信頼度・別々の音声の場合は手動で入力してください。</p></section>
+<section><div class="asrhead"><div><h2>AI文字起こし</h2><p class="muted">Whisper tiny（多言語版）· 日本語 · 端末内推論</p></div><span id="modelBadge" class="cap no">モデル未準備</span></div>
+<div class="note"><b>初回だけモデルを準備</b><p class="muted">Wi-Fiで「AIモデルを準備」を押してください。公開のモデル・実行ライブラリなど数十〜100MB超を取得します。動画・音声を外部サービスに送る処理はありません。キャッシュはiPadの管理状況によって削除される場合があります。</p><div class="buttonrow"><button id="modelLoad">AIモデルを準備</button><button id="modelFree" class="secondary" disabled>モデルをメモリから解放</button></div></div>
+<div class="settings"><label>文字起こし対象<select id="asrCam"><option value="0">講演者のみ（初回推奨）</option><option value="1">会場全体のみ</option><option value="2">グループのみ</option><option value="all">3台すべて</option></select></label><label>今回の追加処理時間（各カメラ）<select id="asrLimit"><option value="30">30秒 · 初回テスト</option><option value="120">2分</option><option value="300">5分</option><option value="900">15分</option><option value="0">残りの全編</option></select></label><div><label>モデルと処理方式</label><p class="muted">Whisper tiny / q8 / CPU・WASM<br>最大25秒ずつ順番に処理</p></div></div>
+<div class="buttonrow"><button id="asrStart" disabled>日本語文字起こしを実行・続ける</button><button id="asrStop" class="danger" disabled>中止</button><button id="asrClear" class="secondary" disabled>文字起こし結果を消去</button></div>
+<progress id="asrProgress" value="0" max="1"></progress><div id="asrState" class="state" role="status">AIモデルの準備をしてください。</div><div id="coverage" class="covergrid"></div>
+<p class="muted">各カメラの前回終了位置から続けます。解析は素材の実時間＋認識時間が必要です。画面を前面に保ち、充電しながら短い素材でお試しください。時刻は概算で、誤認識や無音区間の判定ミスがあり得ます。</p>
+<div class="scroll transcripts"><table><thead><tr><th>カメラ</th><th>元動画時刻</th><th>認識テキスト（編集可）</th></tr></thead><tbody id="transcriptRows"></tbody></table></div>
+<div class="buttonrow"><button id="asrSave" class="secondary" disabled>逐語録・SRT・CSVを保存</button><button id="checkpointSave" class="secondary" disabled>再開データを保存</button></div><label class="muted">保存した再開データ（同じ動画3本を先に読込）<input id="checkpointLoad" type="file" accept=".json,application/json"></label><div id="asrDownloads" class="downloads"></div></section>
 <section><h2>編集設定</h2><div class="settings"><label>目標時間（分）<input id="mins" type="number" min="0.1" max="120" step="0.1" value="45"></label><label>出力画質<select id="quality"><option value="720">720p · 初回推奨</option><option value="1080" selected>1080p</option></select></label><label>出力単位<select id="partSize"><option value="300" selected>5分ごと · 負荷軽減</option><option value="600">10分ごと</option><option value="0">全編を1ファイル</option></select></label></div><p><b>バランス型</b> <small>素材の内容によって配分は変動します</small></p><div class="bars"><div style="width:40%;background:#405d93"></div><div style="width:30%;background:#3c897d"></div><div style="width:20%;background:#b38b50"></div><div style="width:10%;background:#8c79ae"></div></div><div class="legend"><span><i style="background:#405d93"></i>講演40%</span><span><i style="background:#3c897d"></i>討議30%</span><span><i style="background:#b38b50"></i>発表・質疑20%</span><span><i style="background:#8c79ae"></i>まとめ10%</span></div>
-<label>任意：講演者の字幕（SRT）<input type="file" accept=".srt,text/plain" id="srt"></label><small>この版はAI文字起こし未搭載です。SRTあり：キーワードによる重要度判定。SRTなし：時間帯による仮分類です。</small><label><input type="checkbox" id="burn" checked> 字幕と場面タイトルを動画に表示</label><div class="buttonrow"><button id="plan">編集案を作成</button></div></section>
+<label>任意：講演者の外部字幕（SRT・AI結果の代わり）<input type="file" accept=".srt,text/plain" id="srt"></label><small>AI認識結果（または外部SRT）を用いて重要語・場面を簡易判定します。未解析の区間は時間帯による仮分類です。</small><label><input type="checkbox" id="burn" checked> 字幕と場面タイトルを動画に表示</label><div class="buttonrow"><button id="plan">編集案を作成</button></div></section>
 <section><h2>編集案</h2><p id="summary" class="num">未作成</p><div class="scroll"><table><thead><tr><th>採用</th><th>元時刻</th><th>カメラ</th><th>分類</th><th>判定根拠</th></tr></thead><tbody id="rows"></tbody></table></div><div class="buttonrow"><button id="preview" class="secondary" disabled>先頭場面を確認</button><button id="reports" class="secondary" disabled>字幕・逐語録・CSVを保存</button></div></section>
 <section><h2>動画の書き出し</h2><div class="outputgrid"><canvas id="canvas" width="1280" height="720"></canvas><div><label>書き出す部分<select id="parts" disabled><option>編集案を作成してください</option></select></label><div class="buttonrow"><button id="render" disabled>動画を生成</button><button id="stop" class="danger" disabled>中止</button></div><progress id="renderProgress" max="1" value="0"></progress><div class="state" id="status" role="status">待機中</div><p class="muted">出力に実時間以上かかる場合があります。45分の一括出力はメモリ不足や中断の恐れがあるため、5分ごとの出力を推奨します。各部分を保存したら、保存済みリンクを解除できます。</p></div></div><div class="downloads" id="downloads"></div></section>
-<div class="foot">Web 0.3 開発試作版 · 端末内処理 · 自動同期は開始位置の推定のみ（録画中の時計ずれの補正なし）。生成AIによる意味理解、XLSX出力は未搭載。</div>
-</main><script>
+<div class="foot">Web 0.4 開発試作版 · 端末内処理 · 自動同期は開始位置の推定のみ（録画中の時計ずれの補正なし）。Whisper tiny日本語認識・推定時刻／キーワードによる簡易分類。生成AIによる意味理解、XLSX出力は未搭載。</div>
+</main><script type="text/plain" id="asrWorker">
+let recognizer=null;
+const reply=(id,type,data={})=>self.postMessage({id,type,...data});
+self.onmessage=async({data:m})=>{
+  try{
+    if(m.type==="init"){
+      if(!recognizer){
+        reply(m.id,"progress",{message:"実行ライブラリを読み込み中"});
+        const {pipeline,env}=await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.8.1");
+        env.allowLocalModels=false;env.allowRemoteModels=true;env.useBrowserCache=true;
+        if(env.backends?.onnx?.wasm){env.backends.onnx.wasm.numThreads=1;env.backends.onnx.wasm.proxy=false;}
+        recognizer=await pipeline("automatic-speech-recognition","onnx-community/whisper-tiny",{
+          device:"wasm",dtype:"q8",
+          progress_callback:p=>{const name=p.file||"モデル";const percent=Number.isFinite(p.progress)?" "+Math.round(p.progress)+"%":"";reply(m.id,"progress",{message:(p.status==="done"?"準備済み ":"取得・初期化中 ")+name+percent});}
+        });
+      }
+      reply(m.id,"result",{value:true});
+    }else if(m.type==="recognize"){
+      if(!recognizer)throw Error("AIモデル未準備");
+      const pcm=new Float32Array(m.pcm);
+      const result=await recognizer(pcm,{language:"japanese",task:"transcribe",return_timestamps:true});
+      const v=Array.isArray(result)?result[0]:result;
+      reply(m.id,"result",{value:{text:v?.text||"",chunks:(v?.chunks||[]).map(c=>({text:c.text,timestamp:c.timestamp}))}});
+    }
+  }catch(e){reply(m.id,"error",{message:e?.message||String(e)});}
+};
+</script><script>
 "use strict";
 const $=id=>document.getElementById(id), names=["講演者","会場全体","グループ"], scenes=["講演・説明","グループ討議","発表・質疑","まとめ"], quotas=[.4,.3,.2,.1], RATE=10;
 let videos=[], offsets=[], inputs=[], urls=[], infos=[], cues=[], plan=[], busy=null, canceled=false, audio=null, parts=[], downloadURLs=new Set();
+// AI engine. No uploaded audio: only model resources are fetched by the worker.
+let transcript=[[],[],[]], coverage=[0,0,0], speechSilence=[0,0,0], cuesByCam=[[],[],[]];
+let modelWorker=null,workerBlobURL=null,modelReady=false,workerPending=null,workerSeq=0;
+function asrState(msg,err=false){setState("asrState",msg,err)}
+function asrHasData(){return coverage.some(x=>x>0)||transcript.some(x=>x.length)}
+function selectedCams(){return $("asrCam").value==="all"?[0,1,2]:[Number($("asrCam").value)]}
+function hasRemaining(){return ready()&&selectedCams().some(i=>coverage[i]<videos[i].duration-.05)}
+function asrButtons(){
+  const free=!busy;
+  for(const id of ["asrCam","asrLimit","checkpointLoad"])$(id).disabled=!free;
+  $("modelLoad").disabled=!free||modelReady;
+  $("modelFree").disabled=!free||!modelWorker;
+  $("asrStart").disabled=!free||!modelReady||!hasRemaining();
+  $("asrStop").disabled=busy!=="asr"&&busy!=="model";
+  $("asrClear").disabled=!free||!asrHasData();
+  $("asrSave").disabled=!free||!asrHasData();
+  $("checkpointSave").disabled=!free||!asrHasData()||!ready();
+  document.querySelectorAll("#transcriptRows textarea").forEach(el=>el.disabled=!free);
+  $("modelBadge").textContent=modelReady?"モデル準備済み":"モデル未準備";
+  $("modelBadge").classList.toggle("no",!modelReady);
+}
+function dropWorker(reason="モデルを解放しました"){
+  if(workerPending){let p=workerPending;workerPending=null;clearTimeout(p.timer);p.reject(Error(reason))}
+  if(modelWorker){modelWorker.terminate();modelWorker=null}
+  if(workerBlobURL){URL.revokeObjectURL(workerBlobURL);workerBlobURL=null}
+  modelReady=false;asrButtons();
+}
+function makeWorker(){
+  if(modelWorker)return;
+  workerBlobURL=URL.createObjectURL(new Blob([$("asrWorker").textContent],{type:"text/javascript"}));
+  try{modelWorker=new Worker(workerBlobURL,{type:"module"})}catch(e){URL.revokeObjectURL(workerBlobURL);workerBlobURL=null;throw e}
+  modelWorker.onmessage=({data:m})=>{
+    const p=workerPending;if(!p||p.id!==m.id)return;
+    if(m.type==="progress"){asrState(m.message||"モデル準備中");return;}
+    workerPending=null;clearTimeout(p.timer);
+    if(m.type==="result")p.resolve(m.value);else p.reject(Error(m.message||"AI処理エラー"));
+  };
+  modelWorker.onerror=e=>{dropWorker("AIモデルを起動できませんでした。"+(e.message||"通信・ブラウザの互換性を確認してください。"))};
+  modelWorker.onmessageerror=()=>dropWorker("AI処理データを受信できませんでした。");
+}
+function workerCall(type,payload={},transfer=[],timeout=600000){
+  return new Promise((resolve,reject)=>{
+    if(workerPending)return reject(Error("別のAI処理が実行中です"));
+    try{makeWorker();const id=++workerSeq;let timer=setTimeout(()=>dropWorker("AIの処理がタイムアウトしました。短い素材で試してください。"),timeout);workerPending={id,timer,resolve,reject};modelWorker.postMessage({id,type,...payload},transfer)}
+    catch(e){if(workerPending){clearTimeout(workerPending.timer);workerPending=null}reject(e)}
+  })
+}
+$("modelLoad").onclick=async()=>{if(busy)return;lock("model");try{
+  $("asrProgress").value=0;asrState("AIモデルを準備しています。初回は時間がかかります。");
+  await workerCall("init",{},[],900000);checkCancel();modelReady=true;$("asrProgress").value=1;asrState("モデル準備完了。動画を選択し文字起こしを実行してください。");
+}catch(e){dropWorker();asrState(e.message,true)}finally{unlock()}};
+$("modelFree").onclick=()=>{dropWorker();asrState("AIモデルをメモリから解放しました。保存済みの認識結果は残っています。")};
+$("asrStop").onclick=()=>{canceled=true;videos.forEach(v=>v.pause());dropWorker("中止しました")};
+$("asrCam").onchange=asrButtons;
+function resetCamera(i){transcript[i]=[];coverage[i]=0;speechSilence[i]=0;renderTranscript();}
+function renderTranscript(){
+  const c=$("coverage");c.replaceChildren();
+  for(let i=0;i<3;i++){let d=document.createElement("div");d.className="note";let head=document.createElement("b");head.textContent=names[i];let p=document.createElement("p");p.className="muted";let duration=Number.isFinite(videos[i]?.duration)?videos[i].duration:0;p.textContent=stamp(coverage[i]).split(",")[0]+" / "+(duration?stamp(duration).split(",")[0]:"未読込")+" · "+transcript[i].length+"件";let pr=document.createElement("progress");pr.max=1;pr.value=duration?Math.min(1,coverage[i]/duration):0;d.append(head,p,pr);c.append(d)}
+  const table=$("transcriptRows");table.replaceChildren();
+  // Limit the on-screen list to recent rows; exports always include the complete result.
+  let rows=transcript.flatMap((xs,i)=>xs.map(x=>({x,i}))).sort((a,b)=>a.x.a-b.x.a||a.i-b.i);let visible=rows.slice(-200);
+  if(rows.length>200){let tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=3;td.textContent="表示は最新200件。保存ファイルには全"+rows.length+"件を出力します。";tr.append(td);table.append(tr)}
+  for(let {x,i} of visible){let tr=document.createElement("tr"),a=document.createElement("td"),b=document.createElement("td"),d=document.createElement("td"),ta=document.createElement("textarea");a.textContent=names[i];b.textContent=stamp(x.a).split(",")[0]+"–"+stamp(x.b).split(",")[0]+(x.approx?"（概算）":"");ta.value=x.text;ta.rows=2;ta.setAttribute("aria-label",names[i]+" "+stamp(x.a)+"の発話");ta.onchange=()=>{x.text=ta.value.trim();x.edited=true;invalidate("逐語録を修正しました。編集案を再作成してください。")};d.append(ta);tr.append(a,b,d);table.append(tr)}
+  asrButtons();
+}
+$("asrClear").onclick=()=>{if(!confirm("すべての文字起こし結果を消去しますか？　保存済みファイルには影響しません。"))return;transcript=[[],[],[]];coverage=[0,0,0];speechSilence=[0,0,0];renderTranscript();invalidate("逐語録を消去しました。");asrState(modelReady?"モデル準備済み。最初から文字起こしできます。":"AIモデルの準備をしてください。")};
+// Area-average resampling (anti-aliasing box filter). Whisper requires mono 16 kHz Float32.
+function resamplePCM(input,from,to=16000){
+  if(!Number.isFinite(from)||from<=0||!Number.isFinite(to)||to<=0)throw Error("音声サンプルレートが不正です");
+  let ratio=from/to,n=Math.floor(input.length/ratio),out=new Float32Array(n);
+  for(let i=0;i<n;i++){let left=i*ratio,right=Math.min(input.length,(i+1)*ratio),s=0,w=0;for(let j=Math.floor(left);j<Math.ceil(right)&&j<input.length;j++){let k=Math.max(0,Math.min(right,j+1)-Math.max(left,j));s+=input[j]*k;w+=k}out[i]=w?s/w:0}
+  return out;
+}
+// A bounded-memory PCM tap. ScriptProcessor is used for broad Safari compatibility.
+// Audio capture follows playback; absolute timestamps are approximate.
+async function capturePCM(cam,start,end){
+  const ctx=audio.ctx,v=videos[cam],node=audio.tracks[cam],sampleRate=ctx.sampleRate,duration=end-start;
+  if(!ctx.createScriptProcessor)throw Error("このSafariでは音声取り出し機能が利用できません");
+  const proc=ctx.createScriptProcessor(4096,1,1),zero=ctx.createGain();zero.gain.value=0;proc.connect(zero);zero.connect(ctx.destination);
+  const buffer=new Float32Array(Math.ceil(duration*sampleRate));let used=0,peak=0,energy=0,callbacks=0;
+  try{
+    await seek(v,start);checkCancel();node.analyser.connect(proc);v.playbackRate=1;
+    proc.onaudioprocess=e=>{
+      if(v.paused||v.seeking||v.readyState<2||v.currentTime<start-.08||v.currentTime>end+.10)return;
+      const x=e.inputBuffer.getChannelData(0),n=Math.min(x.length,buffer.length-used);
+      if(n<=0)return;callbacks++;buffer.set(x.subarray(0,n),used);for(let j=0;j<n;j++){const y=x[j];peak=Math.max(peak,Math.abs(y));energy+=y*y}used+=n;
+    };
+    await v.play();let last=v.currentTime,changed=performance.now();
+    while(true){checkCancel();if(v.error)throw Error("動画の再生に失敗しました");if(v.currentTime>=end-.012||v.ended)break;if(v.currentTime>last+.005){last=v.currentTime;changed=performance.now()}if(performance.now()-changed>15000)throw Error("音声の読み込みが停止しました");await nextFrame()}
+    v.pause();
+    if(!callbacks||used<Math.floor(duration*sampleRate*.65))throw Error("音声の取得に失敗しました。短い動画で試し、音声トラックがあるかご確認ください。");
+    return {pcm:resamplePCM(buffer.subarray(0,used),sampleRate),peak,rms:Math.sqrt(energy/Math.max(1,used))};
+  }finally{v.pause();proc.onaudioprocess=null;try{node.analyser.disconnect(proc)}catch{}try{proc.disconnect();zero.disconnect()}catch{}}
+}
+function normalizeASR(result,start,end){
+  let duration=end-start;let chunks=Array.isArray(result?.chunks)?result.chunks:[],out=[];
+  for(let i=0;i<chunks.length;i++){let c=chunks[i],text=String(c?.text||"").trim();if(!text)continue;
+    let aa=c.timestamp?.[0],bb=c.timestamp?.[1],approx=aa==null||bb==null||!Number.isFinite(Number(aa))||!Number.isFinite(Number(bb));
+    let a=aa!=null&&Number.isFinite(Number(aa))?Math.max(0,Math.min(duration,Number(aa))):0;
+    let b=bb!=null&&Number.isFinite(Number(bb))?Math.max(0,Math.min(duration,Number(bb))):duration;
+    if(b>a+.015)out.push({a:start+a,b:start+b,text,approx});
+  }
+  if(!out.length&&String(result?.text||"").trim())out.push({a:start,b:end,text:String(result.text).trim(),approx:true});
+  return out.sort((a,b)=>a.a-b.a||a.b-b.b);
+}
+$("asrStart").onclick=async()=>{
+  if(busy||!modelReady||!ready())return;const cams=selectedCams(),limit=Number($("asrLimit").value)||Infinity;
+  let targets=cams.map(i=>({i,start:coverage[i],end:Math.min(videos[i].duration,coverage[i]+limit)}));
+  let total=targets.reduce((s,x)=>s+Math.max(0,x.end-x.start),0),done=0;
+  if(total<.05)return;lock("asr");invalidate("文字起こし後に編集案を再作成してください。");$("asrProgress").value=0;
+  try{await ensureAudio();audio.monitor.gain.value=0;
+    for(let {i,start,end} of targets){
+      let p=start;
+      while(p<end-.05){
+        checkCancel();let q=Math.min(end,p+25);if(end-q<.4)q=end;
+        asrState(names[i]+"：音声取得 "+stamp(p).split(",")[0]+" ～ "+stamp(q).split(",")[0]);
+        const cap=await capturePCM(i,p,q);checkCancel();
+        if(cap.peak<.001||cap.rms<.0002){speechSilence[i]+=q-p;}
+        else{
+          asrState(names[i]+"：日本語AI認識中 "+stamp(p).split(",")[0]+" ～ "+stamp(q).split(",")[0]);
+          let pcm=cap.pcm;
+          const output=await workerCall("recognize",{pcm:pcm.buffer},[pcm.buffer],420000);
+          checkCancel();transcript[i].push(...normalizeASR(output,p,q));
+        }
+        coverage[i]=q;done+=q-p;p=q;
+        $("asrProgress").value=Math.min(1,done/total);renderTranscript();
+      }
+    }
+    $("asrProgress").value=1;let n=cams.reduce((s,i)=>s+transcript[i].length,0);asrState("今回の処理が完了しました。対象カメラの累計認識 "+n+"件。"+(n===0?" 音量や音声トラックを確認してください。":" 保存・テキスト修正・編集案作成に進めます。"));
+  }catch(e){asrState(e.message+"\n完了済み区間は保持しています。再開データを保存してください。",true)}
+  finally{unlock();renderTranscript()}
+};
+function sourceSignature(i){const f=inputs[i]?.files?.[0];return f?{name:f.name,size:f.size,duration:videos[i].duration}:null}
+function compatibleSource(a,b){return !!a&&!!b&&a.name===b.name&&a.size===b.size&&Number.isFinite(a.duration)&&Math.abs(a.duration-b.duration)<.2}
+function makeCheckpoint(){return {format:"TrainingEditor-asr-1",model:"onnx-community/whisper-tiny:q8",sources:[0,1,2].map(sourceSignature),coverage:[...coverage],silence:[...speechSilence],transcript:transcript.map(xs=>xs.map(x=>({...x})))}}
+function validateCheckpoint(obj,sources){
+  if(obj?.format!=="TrainingEditor-asr-1"||!Array.isArray(obj.sources)||obj.sources.length!==3||!Array.isArray(obj.coverage)||obj.coverage.length!==3||!Array.isArray(obj.transcript)||obj.transcript.length!==3)throw Error("再開データの形式が異なります");
+  if(!obj.sources.every((s,i)=>compatibleSource(s,sources[i])))throw Error("再開データと選択中の動画が一致しません");
+  let checked=obj.transcript.map((xs,i)=>{const end=obj.coverage[i];if(!Number.isFinite(end)||end<0||end>sources[i].duration+.2||!Array.isArray(xs)||xs.length>200000)throw Error("再開データの時刻が不正です");
+    return xs.map(x=>{if(!Number.isFinite(x?.a)||!Number.isFinite(x?.b)||x.a<0||x.b<=x.a||x.b>end+.2||typeof x.text!=="string"||x.text.length>20000)throw Error("再開データの発話が不正です");return {a:x.a,b:x.b,text:x.text,approx:!!x.approx,edited:!!x.edited}})});
+  return {coverage:obj.coverage.map((v,i)=>Math.min(v,sources[i].duration)),transcript:checked,silence:[0,1,2].map(i=>Number.isFinite(obj.silence?.[i])?Math.max(0,Math.min(obj.coverage[i],obj.silence[i])):0)};
+}
+$("checkpointSave").onclick=()=>{if(busy||!asrHasData())return;txt("文字起こし再開データ.json",JSON.stringify(makeCheckpoint()),"application/json","asrDownloads");asrState("再開データの保存リンクを作成しました。保存後、ファイルから再開できます。")};
+$("checkpointLoad").onchange=async()=>{const f=$("checkpointLoad").files[0];if(!f)return;try{if(!ready())throw Error("同じ動画3本を選択してから再開データを読み込んでください");if(f.size>50e6)throw Error("再開データが大きすぎます");const v=validateCheckpoint(JSON.parse(await f.text()),[0,1,2].map(sourceSignature));transcript=v.transcript;coverage=v.coverage;speechSilence=v.silence;renderTranscript();invalidate("再開データを読み込みました。");asrState("前回の文字起こしを復元しました。AIモデルを準備すれば続けられます。")}catch(e){asrState(e.message,true)}finally{$("checkpointLoad").value=""}};
+function makeSrt(rows){return rows.filter(x=>x.text.trim()&&x.b>x.a).map((x,i)=>(i+1)+"\n"+stamp(x.a)+" --> "+stamp(x.b)+"\n"+x.text).join("\n\n")}
+function transcriptRowsForExport(){
+  let rows=transcript.flatMap((xs,i)=>xs.filter(x=>x.text.trim()).map(x=>({...x,cam:i,commonA:x.a-off(i),commonB:x.b-off(i)}))).sort((a,b)=>a.commonA-b.commonA||a.cam-b.cam);
+  return rows.map((x,i)=>({...x,id:"U"+String(i+1).padStart(5,"0")}));
+}
+$("asrSave").onclick=()=>{
+  if(busy||!asrHasData())return;const rows=transcriptRowsForExport();
+  const headers=["発話ID","カメラ","元開始秒","元終了秒","共通開始秒","共通終了秒","発話","時刻","修正","出典"];
+  txt("全カメラ逐語録.csv","\ufeff"+[headers,...rows.map(x=>[x.id,names[x.cam],x.a,x.b,x.commonA,x.commonB,x.text,x.approx?"概算":"AI推定",x.edited?"手動修正":"未確認","Whisper tiny"])].map(r=>r.map(csv).join(",")).join("\r\n"),"text/csv","asrDownloads");
+  txt("全カメラ逐語録.txt",rows.map(x=>x.id+" "+names[x.cam]+" ["+stamp(x.a)+"] "+x.text).join("\n"),"text/plain","asrDownloads");
+  txt("文字起こし範囲.csv","\ufeffカメラ,解析済み秒,全体秒,低音量スキップ秒\r\n"+names.map((n,i)=>[csv(n),coverage[i],videos[i].duration||0,speechSilence[i]].join(",")).join("\r\n"),"text/csv","asrDownloads");
+  transcript.forEach((xs,i)=>{if(xs.some(x=>x.text.trim()))txt("カメラ"+(i+1)+"_字幕.srt",makeSrt(xs),"application/x-subrip","asrDownloads")});
+  asrState("逐語録と字幕の保存リンクを作成しました。元動画時間と同期後の共通時間を記録しています。");
+};
+
 const setState=(id,msg,error=false)=>{const e=$(id);e.textContent=msg;e.classList.toggle("error",error)};
 function status(msg,err=false){setState("status",msg,err)}
 function stamp(t){let n=Math.round(Math.abs(t)*1000), sign=t<0?"−":"";return sign+[Math.floor(n/3600000),Math.floor(n/60000)%60,Math.floor(n/1000)%60].map(x=>String(x).padStart(2,"0")).join(":")+","+String(n%1000).padStart(3,"0")}
 function invalidate(msg="設定が変更されました。編集案を再作成してください。"){plan=[];parts=[];renderRows();status(msg)}
 function ready(){return videos.length===3&&videos.every(v=>Number.isFinite(v.duration)&&v.duration>0&&v.videoWidth>0)}
 function selected(){return plan.filter(x=>x.keep)}
-function buttons(){let free=!busy;for(let el of [...inputs,...offsets.slice(1),$("syncSeconds"),$("mins"),$("quality"),$("partSize"),$("srt"),$("burn")]) el.disabled=!free;$("sync").disabled=!free||!ready();$("plan").disabled=!free||!ready();$("cancelSync").disabled=busy!=="sync";$("stop").disabled=busy!=="render";$("preview").disabled=!free||!selected().length;$("reports").disabled=!free||!plan.length;$("parts").disabled=!free||!parts.length;$("render").disabled=!free||!parts.length;document.querySelectorAll("#rows input,#rows select").forEach(e=>e.disabled=!free);for(let v of videos){v.controls=free}}
+function buttons(){let free=!busy;for(let el of [...inputs,...offsets.slice(1),$("syncSeconds"),$("mins"),$("quality"),$("partSize"),$("srt"),$("burn")]) el.disabled=!free;$("sync").disabled=!free||!ready();$("plan").disabled=!free||!ready();$("cancelSync").disabled=busy!=="sync";$("stop").disabled=busy!=="render";$("preview").disabled=!free||!selected().length;$("reports").disabled=!free||!plan.length;$("parts").disabled=!free||!parts.length;$("render").disabled=!free||!parts.length;document.querySelectorAll("#rows input,#rows select").forEach(e=>e.disabled=!free);for(let v of videos){v.controls=free}asrButtons()}
 function lock(kind){busy=kind;canceled=false;videos.forEach(v=>v.pause());buttons()}
 function unlock(){videos.forEach(v=>v.pause());if(audio){audio.tracks.forEach(n=>n.record.gain.value=0);audio.monitor.gain.value=1}busy=null;buttons()}
-function checkEnv(){const caps=[["音声解析",!!(window.AudioContext||window.webkitAudioContext)],["動画録画",!!window.MediaRecorder&&!!document.createElement("canvas").captureStream],["MP4",!!window.MediaRecorder&&MediaRecorder.isTypeSupported("video/mp4")]];for(let [n,ok] of caps){let span=document.createElement("span");span.className="cap"+(ok?"":" no");span.textContent=n+" "+(ok?"対応":"未対応");$("caps").append(span)}}
-names.forEach((name,i)=>{let d=document.createElement("div");d.className="cam";d.innerHTML='<div class="camhead"><h3>'+name+'</h3><span>CAM '+(i+1)+'</span></div><video playsinline controls preload="metadata"></video><div class="inputs"><input type="file" accept="video/*" aria-label="'+name+'の動画"><div class="caminfo">未選択</div><label>補正秒 <input type="number" value="0" step="0.1" '+(i===0?"disabled":"")+' aria-label="'+name+'の補正秒"></label></div>';$("cams").append(d);const v=d.querySelector("video"),f=d.querySelector("input[type=file]"),o=d.querySelector("input[type=number]"),info=d.querySelector(".caminfo");videos.push(v);inputs.push(f);offsets.push(o);infos.push(info);v.addEventListener("loadedmetadata",()=>{info.textContent=stamp(v.duration).split(",")[0]+" / "+v.videoWidth+"×"+v.videoHeight;buttons();if(ready())setState("syncState","3本の動画を読み込みました。自動同期を実行できます。")});v.addEventListener("error",()=>{info.textContent="動画形式を読み込めません";buttons()});f.onchange=()=>{if(busy||!f.files[0])return;v.pause();if(urls[i])URL.revokeObjectURL(urls[i]);urls[i]=URL.createObjectURL(f.files[0]);v.src=urls[i];v.load();info.textContent="読み込み中…";offsets.forEach(e=>e.value="0");invalidate("素材が変わりました。再同期してください。");setState("syncState","素材が変更されました。");$("syncProgress").value=0;buttons()};o.onchange=()=>invalidate()});
+function checkEnv(){const caps=[["AI実行基盤",!!window.Worker&&!!window.WebAssembly],["音声解析",!!(window.AudioContext||window.webkitAudioContext)],["動画録画",!!window.MediaRecorder&&!!document.createElement("canvas").captureStream],["MP4",!!window.MediaRecorder&&MediaRecorder.isTypeSupported("video/mp4")]];for(let [n,ok] of caps){let span=document.createElement("span");span.className="cap"+(ok?"":" no");span.textContent=n+" "+(ok?"対応":"未対応");$("caps").append(span)}}
+names.forEach((name,i)=>{let d=document.createElement("div");d.className="cam";d.innerHTML='<div class="camhead"><h3>'+name+'</h3><span>CAM '+(i+1)+'</span></div><video playsinline controls preload="metadata"></video><div class="inputs"><input type="file" accept="video/*" aria-label="'+name+'の動画"><div class="caminfo">未選択</div><label>補正秒 <input type="number" value="0" step="0.1" '+(i===0?"disabled":"")+' aria-label="'+name+'の補正秒"></label></div>';$("cams").append(d);const v=d.querySelector("video"),f=d.querySelector("input[type=file]"),o=d.querySelector("input[type=number]"),info=d.querySelector(".caminfo");videos.push(v);inputs.push(f);offsets.push(o);infos.push(info);v.addEventListener("loadedmetadata",()=>{info.textContent=stamp(v.duration).split(",")[0]+" / "+v.videoWidth+"×"+v.videoHeight;buttons();if(ready())setState("syncState","3本の動画を読み込みました。自動同期を実行できます。");renderTranscript()});v.addEventListener("error",()=>{info.textContent="動画形式を読み込めません";buttons()});f.onchange=()=>{if(busy||!f.files[0])return;v.pause();if(urls[i])URL.revokeObjectURL(urls[i]);urls[i]=URL.createObjectURL(f.files[0]);v.src=urls[i];v.load();info.textContent="読み込み中…";resetCamera(i);offsets.forEach(e=>e.value="0");invalidate("素材が変わりました。再同期してください。");setState("syncState","素材が変更されました。");$("syncProgress").value=0;buttons()};o.onchange=()=>invalidate()});
 $("mins").onchange=()=>invalidate();$("srt").onchange=()=>invalidate();$("partSize").onchange=updateParts;
 function off(i){return Number(offsets[i].value)||0}
 function valid(i,a,b){return a+off(i)>=-.002&&b+off(i)<=videos[i].duration+.002}
@@ -44,20 +238,33 @@ $("cancelSync").onclick=()=>{canceled=true};$("sync").onclick=async()=>{if(busy|
 function parseTime(s){let m=s.replace(",",".").split(":").map(Number);return m[0]*3600+m[1]*60+m[2]}
 function parseSrt(s){return s.replace(/\r/g,"").split(/\n\s*\n/).map(b=>{let l=b.split("\n"),i=l.findIndex(x=>x.includes("-->"));if(i<0)return null;let m=l[i].match(/(\d+:\d+:\d+[,.]\d+)\s*-->\s*(\d+:\d+:\d+[,.]\d+)/);return m?{a:parseTime(m[1]),b:parseTime(m[2]),text:l.slice(i+1).join(" ").trim()}:null}).filter(x=>x&&x.b>x.a&&x.text).sort((a,b)=>a.a-b.a)}
 function classify(t,p){if(/まとめ|振り返|今後|結論/.test(t))return 3;if(/質問|発表|質疑|回答/.test(t))return 2;if(/グループ|話し合|討議|意見交換/.test(t))return 1;if(t)return 0;return p<.4?0:p<.7?1:p<.9?2:3}
-function buildPlan(start,end,target,sub){let blocks=[];for(let a=start;a<end-.001;){let b=Math.min(a+Math.min(30,target),end);let crossing=sub.find(c=>c.a<b&&c.b>b);if(crossing&&crossing.b-a<=45&&crossing.b-a<=target)b=Math.min(end,crossing.b);let t=sub.filter(c=>c.b>a&&c.a<b).map(c=>c.text).join(" ");let scene=classify(t,(a-start)/(end-start)), score=(t.match(/重要|課題|具体|理由|提案|実践|学び|改善|気づ/g)||[]).length+Math.min(t.length/100,3);blocks.push({a,b,scene,cam:[0,2,1,0][scene],score,keep:false,reason:t?"字幕キーワード "+score.toFixed(1):"時間帯による仮分類"});a=b}
+function buildPlan(start,end,target,sub){
+let streams=Array.isArray(sub[0])?sub:[sub,[],[]];let blocks=[];
+const scenePatterns=[/目的|説明|重要|事例|授業|研究|課題/g,/グループ|話し合|討議|意見交換|対話|みんな/g,/質問|発表|質疑|回答|発言/g,/まとめ|振り返|今後|結論|学び|気づ/g];
+for(let a=start;a<end-.001;){let b=Math.min(a+Math.min(30,target),end);let crossing=streams[0].find(c=>c.a<b&&c.b>b);if(crossing&&crossing.b-a<=45&&crossing.b-a<=target)b=Math.min(end,crossing.b);
+let texts=streams.map(xs=>xs.filter(c=>c.b>a&&c.a<b).map(c=>c.text).join(" ")),weights=texts.map(t=>scenePatterns.map(re=>(t.match(re)||[]).length));
+let scores=scenePatterns.map((_,j)=>Math.max(...weights.map(w=>w[j]))),hasText=texts.some(Boolean),best=Math.max(...scores),scene=hasText?(best>0?scores.indexOf(best):0):classify("",(a-start)/(end-start)),cam=[0,2,1,0][scene];
+let evidenceCam=weights.reduce((best,w,i)=>w[scene]>weights[best][scene]?i:best,0);if(!texts[evidenceCam])evidenceCam=texts.findIndex(Boolean);
+let score=Math.max(...texts.map(t=>(t.match(/重要|課題|具体|理由|提案|実践|学び|改善|気づ|問い返|根拠/g)||[]).length+Math.min(t.length/100,3)));
+let evidence=evidenceCam>=0?texts[evidenceCam].slice(0,300):"";
+blocks.push({a,b,scene,cam,score,keep:false,evidence,evidenceCam,reason:hasText?"発話キーワード "+score.toFixed(1):"発話なし／未解析・時間帯による仮分類"});a=b}
 let remaining=target;function take(group,budget){for(let x of group.sort((a,b)=>b.score-a.score||a.a-b.a)){let d=x.b-x.a;if(!x.keep&&d<=budget+.001&&d<=remaining+.001){x.keep=true;budget-=d;remaining-=d}}}for(let i=0;i<4;i++)take(blocks.filter(x=>x.scene===i),target*quotas[i]);take(blocks.filter(x=>!x.keep),remaining);return blocks}
-function renderRows(){let tbody=$("rows");tbody.replaceChildren();for(let x of plan){let tr=document.createElement("tr"),td=document.createElement("td"),check=document.createElement("input");check.type="checkbox";check.checked=x.keep;check.setAttribute("aria-label",stamp(x.a)+"の採用");check.onchange=()=>{x.keep=check.checked;updateParts()};td.append(check);tr.append(td);let time=document.createElement("td");time.textContent=stamp(x.a).split(",")[0]+"–"+stamp(x.b).split(",")[0];tr.append(time);let cam=document.createElement("td"),sel=document.createElement("select");names.forEach((n,i)=>{if(valid(i,x.a,x.b))sel.add(new Option(n,String(i)))});sel.value=String(x.cam);sel.onchange=()=>{x.cam=Number(sel.value);updateParts()};cam.append(sel);tr.append(cam);for(let text of [scenes[x.scene],x.reason]){let d=document.createElement("td");d.textContent=text;tr.append(d)}tbody.append(tr)}updateParts()}
+function renderRows(){let tbody=$("rows");tbody.replaceChildren();for(let x of plan){let tr=document.createElement("tr"),td=document.createElement("td"),check=document.createElement("input");check.type="checkbox";check.checked=x.keep;check.setAttribute("aria-label",stamp(x.a)+"の採用");check.onchange=()=>{x.keep=check.checked;updateParts()};td.append(check);tr.append(td);let time=document.createElement("td");time.textContent=stamp(x.a).split(",")[0]+"–"+stamp(x.b).split(",")[0];tr.append(time);let cam=document.createElement("td"),sel=document.createElement("select");names.forEach((n,i)=>{if(valid(i,x.a,x.b))sel.add(new Option(n,String(i)))});sel.value=String(x.cam);sel.onchange=()=>{x.cam=Number(sel.value);updateParts()};cam.append(sel);tr.append(cam);for(let text of [scenes[x.scene],x.reason+(x.evidence?"／"+(names[x.evidenceCam]||"")+": "+x.evidence.slice(0,70):"")]){let d=document.createElement("td");d.textContent=text;tr.append(d)}tbody.append(tr)}updateParts()}
 function updateParts(){let list=selected(),total=list.reduce((n,x)=>n+x.b-x.a,0),limit=Number($("partSize").value)||Infinity;parts=[];let group=[],length=0,outputStart=0;for(let x of list){if(group.length&&length+x.b-x.a>limit+.001){parts.push({list:group,length,start:outputStart});outputStart+=length;group=[];length=0}group.push(x);length+=x.b-x.a}if(group.length)parts.push({list:group,length,start:outputStart});let sel=$("parts");sel.replaceChildren();if(!parts.length)sel.add(new Option("編集案を作成してください",""));parts.forEach((p,i)=>sel.add(new Option("部分 "+(i+1)+"/"+parts.length+" · "+stamp(p.start).split(",")[0]+"–"+stamp(p.start+p.length).split(",")[0],String(i))));$("summary").textContent=plan.length?"採用 "+(total/60).toFixed(2)+"分 / "+list.length+"場面 / "+parts.length+"ファイル":"未作成";buttons()}
-$("plan").onclick=async()=>{if(busy||!ready())return;lock("plan");try{let min=Number($("mins").value);if(!(min>=.1&&min<=120))throw Error("目標は0.1〜120分で入力してください");let start=Math.max(0,...offsets.map((_,i)=>-off(i))),end=Math.min(...videos.map((v,i)=>v.duration-off(i)));if(end<=start)throw Error("3本の共通時間がありません。同期値をご確認ください");cues=$("srt").files[0]?parseSrt(await $("srt").files[0].text()):[];if($("srt").files[0]&&!cues.length)throw Error("SRTの形式を確認してください");let target=Math.min(end-start,min*60);plan=buildPlan(start,end,target,cues);renderRows();status("編集案を作成しました。採用区間・カメラを確認してください。")}catch(e){status(e.message,true)}finally{unlock()}};
-function draw(x,t){const c=$("canvas"),g=c.getContext("2d"),v=videos[x.cam];g.fillStyle="#000";g.fillRect(0,0,c.width,c.height);if(v.videoWidth&&v.readyState>=2){let scale=Math.min(c.width/v.videoWidth,c.height/v.videoHeight),w=v.videoWidth*scale,h=v.videoHeight*scale;g.drawImage(v,(c.width-w)/2,(c.height-h)/2,w,h)}if(!$("burn").checked)return;g.font="600 "+Math.round(c.height*.033)+"px sans-serif";g.fillStyle="rgba(0,0,0,.72)";g.fillRect(0,0,c.width,c.height*.065);g.fillStyle="#fff";g.fillText(scenes[x.scene],c.width*.025,c.height*.045);let cue=cues.find(q=>q.a<=t&&q.b>t);if(cue){let lines=[],line="";for(let ch of cue.text){if(g.measureText(line+ch).width>c.width*.9){lines.push(line);line=""}line+=ch}if(line)lines.push(line);lines=lines.slice(0,4);let lh=c.height*.05,y=c.height-20-lines.length*lh;g.fillStyle="rgba(0,0,0,.75)";g.fillRect(0,y-8,c.width,lines.length*lh+16);g.fillStyle="#fff";lines.forEach((l,i)=>g.fillText(l,c.width*.035,y+(i+1)*lh-8))}}
+$("plan").onclick=async()=>{if(busy||!ready())return;lock("plan");try{let min=Number($("mins").value);if(!(min>=.1&&min<=120))throw Error("目標は0.1〜120分で入力してください");let start=Math.max(0,...offsets.map((_,i)=>-off(i))),end=Math.min(...videos.map((v,i)=>v.duration-off(i)));if(end<=start)throw Error("3本の共通時間がありません。同期値をご確認ください");let imported=$("srt").files[0]?parseSrt(await $("srt").files[0].text()):null;if(imported&&!imported.length)throw Error("SRTの形式を確認してください");cuesByCam=transcript.map((xs,i)=>(i===0&&imported?imported:xs).filter(x=>x.text.trim()).map(x=>({...x,a:x.a-off(i),b:x.b-off(i)})).sort((a,b)=>a.a-b.a));cues=cuesByCam[0];let target=Math.min(end-start,min*60);plan=buildPlan(start,end,target,cuesByCam);renderRows();status("編集案を作成しました。採用区間・カメラを確認してください。"+(coverage.some((v,i)=>v<videos[i].duration-.05)?" 未解析区間は時間帯による仮分類を含みます。":""))}catch(e){status(e.message,true)}finally{unlock()}};
+function draw(x,t){const c=$("canvas"),g=c.getContext("2d"),v=videos[x.cam];g.fillStyle="#000";g.fillRect(0,0,c.width,c.height);if(v.videoWidth&&v.readyState>=2){let scale=Math.min(c.width/v.videoWidth,c.height/v.videoHeight),w=v.videoWidth*scale,h=v.videoHeight*scale;g.drawImage(v,(c.width-w)/2,(c.height-h)/2,w,h)}if(!$("burn").checked)return;g.font="600 "+Math.round(c.height*.033)+"px sans-serif";g.fillStyle="rgba(0,0,0,.72)";g.fillRect(0,0,c.width,c.height*.065);g.fillStyle="#fff";g.fillText(scenes[x.scene],c.width*.025,c.height*.045);let cue=(cuesByCam[x.cam]||[]).find(q=>q.a<=t&&q.b>t);if(cue){let lines=[],line="";for(let ch of cue.text){if(g.measureText(line+ch).width>c.width*.9){lines.push(line);line=""}line+=ch}if(line)lines.push(line);lines=lines.slice(0,4);let lh=c.height*.05,y=c.height-20-lines.length*lh;g.fillStyle="rgba(0,0,0,.75)";g.fillRect(0,y-8,c.width,lines.length*lh+16);g.fillStyle="#fff";lines.forEach((l,i)=>g.fillText(l,c.width*.035,y+(i+1)*lh-8))}}
 $("preview").onclick=async()=>{if(busy)return;let x=selected()[0];if(!x)return;lock("preview");try{let v=videos[x.cam];await seek(v,x.a+off(x.cam));if(v.readyState<2){await v.play();v.pause();}draw(x,x.a);status("先頭場面を表示しました")}catch(e){status(e.message,true)}finally{unlock()}};
-function download(name,blob){let url=URL.createObjectURL(blob);downloadURLs.add(url);let d=document.createElement("div"),a=document.createElement("a"),b=document.createElement("button");a.href=url;a.download=name;a.textContent=name+" を保存";b.textContent="リンク解除";b.className="secondary";b.onclick=()=>{URL.revokeObjectURL(url);downloadURLs.delete(url);d.remove()};d.append(a,b);$("downloads").append(d)}
-function txt(name,s,type="text/plain"){download(name,new Blob([s],{type:type+";charset=utf-8"}))}
+function download(name,blob,target="downloads"){let url=URL.createObjectURL(blob);downloadURLs.add(url);let d=document.createElement("div"),a=document.createElement("a"),b=document.createElement("button");a.href=url;a.download=name;a.textContent=name+" を保存";b.textContent="リンク解除";b.className="secondary";b.onclick=()=>{URL.revokeObjectURL(url);downloadURLs.delete(url);d.remove()};d.append(a,b);$(target).append(d)}
+function txt(name,s,type="text/plain",target="downloads"){download(name,new Blob([s],{type:type+";charset=utf-8"}),target)}
 function csv(v){let s=String(v);if(typeof v==="string"&&/^[\s]*[=+\-@]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'}
-$("reports").onclick=()=>{if(busy||!plan.length)return;let out=0,sub=[],chapters=[],last=-1,rows=[["元開始秒","元終了秒","採否","カメラ","場面","根拠","完成開始秒","重要度（仮）"]];for(let x of plan){rows.push([x.a,x.b,x.keep?"採用":"不採用",names[x.cam],scenes[x.scene],x.reason,x.keep?out:"",x.score]);if(x.keep){if(last!==x.scene){chapters.push(stamp(out)+" "+scenes[x.scene]);last=x.scene}for(let q of cues){let a=Math.max(x.a,q.a),b=Math.min(x.b,q.b);if(b>a)sub.push(stamp(out+a-x.a)+" --> "+stamp(out+b-x.a)+"\n"+q.text)}out+=x.b-x.a}}txt("編集履歴.csv","\ufeff"+rows.map(r=>r.map(csv).join(",")).join("\r\n"),"text/csv");txt("同期.csv","\ufeffカメラ,補正秒\r\n"+names.map((n,i)=>csv(n)+","+off(i)).join("\r\n"),"text/csv");txt("章タイトル.txt",chapters.join("\n"));if(cues.length){txt("字幕.srt",sub.map((x,i)=>(i+1)+"\n"+x).join("\n\n"),"application/x-subrip");txt("入力逐語録.txt",cues.map(q=>stamp(q.a)+" "+q.text).join("\n"))}status("保存リンクを生成しました。"+(cues.length?"":" SRT未入力のため逐語録・字幕はありません。"))};
+$("reports").onclick=()=>{if(busy||!plan.length)return;let out=0,sub=[],chapters=[],last=-1,rows=[["元共通開始秒","元共通終了秒","採否","カメラ","場面","根拠","完成開始秒","重要度（仮）","根拠カメラ","根拠発話（最大300文字）"]];for(let x of plan){rows.push([x.a,x.b,x.keep?"採用":"不採用",names[x.cam],scenes[x.scene],x.reason,x.keep?out:"",x.score,names[x.evidenceCam]||"",x.evidence||""]);if(x.keep){if(last!==x.scene){chapters.push(stamp(out)+" "+scenes[x.scene]);last=x.scene}for(let q of cuesByCam[x.cam]){let a=Math.max(x.a,q.a),b=Math.min(x.b,q.b);if(b>a)sub.push({a:out+a-x.a,b:out+b-x.a,text:q.text})}out+=x.b-x.a}}
+txt("編集履歴.csv","\ufeff"+rows.map(r=>r.map(csv).join(",")).join("\r\n"),"text/csv");txt("同期.csv","\ufeffカメラ,補正秒\r\n"+names.map((n,i)=>csv(n)+","+off(i)).join("\r\n"),"text/csv");txt("章タイトル.txt",chapters.join("\n"));
+if(sub.length)txt("完成動画_字幕.srt",makeSrt(sub),"application/x-subrip");
+if(cuesByCam.some(xs=>xs.length))txt("編集用発話.txt",cuesByCam.flatMap((xs,i)=>xs.map(q=>[q.a,names[i],stamp(q.a),q.text])).sort((a,b)=>a[0]-b[0]).map(q=>q.slice(1).join(" ")).join("\n"));
+status("保存リンクを生成しました。"+(sub.length?" 字幕は完成タイムライン全体の時刻です。分割動画では各部の開始時刻に注意してください。":" 採用映像に対応する認識済み字幕がありません。"))};
 function nextFrame(){return new Promise(r=>requestAnimationFrame(r))}
 $("stop").onclick=()=>{canceled=true};
-$("render").onclick=async()=>{if(busy)return;let i=Number($("parts").value),part=parts[i];if(!part)return;let c=$("canvas"),stream,rec,stopPromise,err,started=false,chunks=[],elapsed=0;lock("render");$("renderProgress").value=0;try{if(!c.captureStream||!window.MediaRecorder)throw Error("このブラウザでは動画生成APIが利用できません");if(part.length>600&&!confirm("長時間の一括出力はSafariのメモリ不足で停止する可能性があります。続行しますか？"))throw Error("中止しました");await ensureAudio();audio.monitor.gain.value=0;let h=Number($("quality").value);c.height=h;c.width=Math.round(h*16/9);stream=c.captureStream(30);for(let t of audio.dest.stream.getAudioTracks())stream.addTrack(t.clone());let mime=["video/mp4","video/webm;codecs=vp8,opus","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));if(!mime)throw Error("対応する録画形式がありません");rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:h===1080?4500000:2200000});stopPromise=new Promise(resolve=>{rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onerror=e=>{err=e.error||Error("録画エラー");resolve()};rec.onstop=resolve});for(let x of part.list){checkCancel();if(err)throw err;let v=videos[x.cam];if(!valid(x.cam,x.a,x.b))throw Error("同期値が変更されています。編集案を再作成してください");await seek(v,x.a+off(x.cam));draw(x,x.a);audio.tracks.forEach((n,j)=>n.record.gain.value=j===x.cam?1:0);await v.play();if(!started){rec.start(1000);started=true}else rec.resume();let changed=performance.now(),previous=v.currentTime;while(true){checkCancel();if(err)throw err;if(v.error)throw Error("素材の再生エラー");let t=v.currentTime-off(x.cam);draw(x,t);let done=Math.max(0,Math.min(x.b-x.a,t-x.a));$("renderProgress").value=(elapsed+done)/part.length;status("部分 "+(i+1)+"/"+parts.length+" · "+stamp(elapsed+done).split(",")[0]+" / "+stamp(part.length).split(",")[0]);if(v.ended||t>=x.b-.018)break;if(v.currentTime>previous+.01){previous=v.currentTime;changed=performance.now()}if(performance.now()-changed>12000)throw Error("動画の再生が停止しました");await nextFrame()}v.pause();rec.pause();elapsed+=x.b-x.a}if(started){rec.stop();await stopPromise;if(err)throw err;checkCancel();let blob=new Blob(chunks,{type:rec.mimeType||mime});if(!blob.size)throw Error("動画を作成できませんでした");download("研修動画_"+String(i+1).padStart(2,"0")+"."+(mime.includes("mp4")?"mp4":"webm"),blob);$("renderProgress").value=1;status("書き出し完了。保存リンクからファイルを保存してください。")} }catch(e){status(e.message,true)}finally{if(rec&&rec.state!=="inactive"){try{rec.stop();await stopPromise}catch{}}if(stream)stream.getTracks().forEach(t=>t.stop());chunks=[];unlock()}};
-document.addEventListener("visibilitychange",()=>{if(document.hidden&&(busy==="sync"||busy==="render"))canceled=true});
-checkEnv();buttons();
+$("render").onclick=async()=>{if(busy)return;let i=Number($("parts").value),part=parts[i];if(!part)return;let c=$("canvas"),stream,rec,stopPromise,err,started=false,chunks=[],elapsed=0;if(modelReady){dropWorker();asrState("書き出し負荷を抑えるためAIモデルを解放しました。認識結果は保持しています。")}lock("render");$("renderProgress").value=0;try{if(!c.captureStream||!window.MediaRecorder)throw Error("このブラウザでは動画生成APIが利用できません");if(part.length>600&&!confirm("長時間の一括出力はSafariのメモリ不足で停止する可能性があります。続行しますか？"))throw Error("中止しました");await ensureAudio();audio.monitor.gain.value=0;let h=Number($("quality").value);c.height=h;c.width=Math.round(h*16/9);stream=c.captureStream(30);for(let t of audio.dest.stream.getAudioTracks())stream.addTrack(t.clone());let mime=["video/mp4","video/webm;codecs=vp8,opus","video/webm"].find(t=>MediaRecorder.isTypeSupported(t));if(!mime)throw Error("対応する録画形式がありません");rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:h===1080?4500000:2200000});stopPromise=new Promise(resolve=>{rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};rec.onerror=e=>{err=e.error||Error("録画エラー");resolve()};rec.onstop=resolve});for(let x of part.list){checkCancel();if(err)throw err;let v=videos[x.cam];if(!valid(x.cam,x.a,x.b))throw Error("同期値が変更されています。編集案を再作成してください");await seek(v,x.a+off(x.cam));draw(x,x.a);audio.tracks.forEach((n,j)=>n.record.gain.value=j===x.cam?1:0);await v.play();if(!started){rec.start(1000);started=true}else rec.resume();let changed=performance.now(),previous=v.currentTime;while(true){checkCancel();if(err)throw err;if(v.error)throw Error("素材の再生エラー");let t=v.currentTime-off(x.cam);draw(x,t);let done=Math.max(0,Math.min(x.b-x.a,t-x.a));$("renderProgress").value=(elapsed+done)/part.length;status("部分 "+(i+1)+"/"+parts.length+" · "+stamp(elapsed+done).split(",")[0]+" / "+stamp(part.length).split(",")[0]);if(v.ended||t>=x.b-.018)break;if(v.currentTime>previous+.01){previous=v.currentTime;changed=performance.now()}if(performance.now()-changed>12000)throw Error("動画の再生が停止しました");await nextFrame()}v.pause();rec.pause();elapsed+=x.b-x.a}if(started){rec.stop();await stopPromise;if(err)throw err;checkCancel();let blob=new Blob(chunks,{type:rec.mimeType||mime});if(!blob.size)throw Error("動画を作成できませんでした");download("研修動画_"+String(i+1).padStart(2,"0")+"."+(mime.includes("mp4")?"mp4":"webm"),blob);$("renderProgress").value=1;status("書き出し完了。保存リンクからファイルを保存してください。")} }catch(e){status(e.message,true)}finally{if(rec&&rec.state!=="inactive"){try{rec.stop();await stopPromise}catch{}}if(stream)stream.getTracks().forEach(t=>t.stop());chunks=[];unlock()}};
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&(busy==="sync"||busy==="render"||busy==="asr"||busy==="model")){canceled=true;if(busy==="asr"||busy==="model")dropWorker("画面が非表示になりました。処理を中止しました。")}});
+checkEnv();renderTranscript();buttons();
 </script></body></html>
